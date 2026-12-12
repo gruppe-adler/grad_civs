@@ -45,6 +45,7 @@ private _filter = {
 
 private _idx = -1;
 if (_getClosest) then {
+    _houses = _houses select _filter;
     private _closestDist = 999999;
     {
         private _xDist = (getPos _x) distance _position;
@@ -52,7 +53,7 @@ if (_getClosest) then {
             _closestDist = _xDist;
             _idx = _forEachIndex;
         };
-    } forEach (_houses select _filter);
+    } forEach _houses;
 } else {
     _idx = _houses findIf _filter;
 };
