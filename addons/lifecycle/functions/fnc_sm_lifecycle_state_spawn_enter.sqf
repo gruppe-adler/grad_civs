@@ -38,7 +38,7 @@ private _addVars = {
     ];
     private _fastSpeed = _civ getSpeed "FAST";
 
-    _civ setVariable["grad_civs_runspeed", random [_fastSpeed * 0.5, _fastSpeed, _fastSpeed * 1.3], true];
+    _civ setVariable["grad_civs_runspeed", random [_fastSpeed * 0.5, _fastSpeed, _fastSpeed * 1.3]];
     _civ setVariable["grad_civs_recklessness", random [0, 5, 10], true];
 };
 
