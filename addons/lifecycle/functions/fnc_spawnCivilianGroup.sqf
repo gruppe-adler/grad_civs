@@ -17,6 +17,10 @@ private _group = createGroup [civilian, true];
 _group setCombatMode "GREEN";
 _group setVariable ["grad_civs_primaryTask", _primaryTask, true];
 _group setVariable ["lambs_danger_disableGroupAI", true, true];
+_group addEventHandler ["LeaderChanged", {
+    params ["", "_newLeader"];
+    [QGVAR(leaderChanged), [_newLeader], _newLeader] call CBA_fnc_targetEvent;
+}];
 
 for "_i" from 1 to _groupSize do {
     [_pos, _group, _primaryTask, _civClasses] call FUNC(spawnCivilian);
