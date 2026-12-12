@@ -2,15 +2,16 @@
 
 // originally written by KK, modifications by Fusselwurm
 
-private _pos = _this;
-if (_this isEqualType objNull) then {
-    _pos = getPosASL _this;
+if (_this isEqualType objNull) exitWith {
+    (insideBuilding _this) > 0.5
 };
+
+private _pos = _this;
 
 lineIntersectsSurfaces [
     _pos,
     _pos vectorAdd [0, 0, 50],
-    _this,
+    objNull,
     objNull,
     true,
     1,
