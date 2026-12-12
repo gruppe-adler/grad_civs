@@ -36,4 +36,4 @@ if (isNull _house) exitWith {
     grpNull
 };
 
-[getPos _house, 1, _house, "reside"] call EFUNC(lifecycle,spawnCivilianGroup);
+[selectRandom (_house buildingPos -1), 1, _house, "reside"] call EFUNC(lifecycle,spawnCivilianGroup);
