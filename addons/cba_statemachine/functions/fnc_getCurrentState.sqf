@@ -24,9 +24,4 @@ params [
     ["_default", ""]
 ];
 
-private _list = _stateMachine getVariable ["cba_statemachine_list", []];
-if !(_listItem in _list) exitWith {
-    _default
-};
-
-[_listItem, _stateMachine] call CBA_statemachine_fnc_getCurrentState;
+_listItem getVariable ["cba_statemachine_state" + str (_stateMachine getVariable "cba_statemachine_ID"), _default]

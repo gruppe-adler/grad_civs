@@ -19,5 +19,6 @@ params [
 
 private _sm = [_list, _skipNull] call CBA_statemachine_fnc_create;
 _sm setVariable ["#var", _name];
+_sm setVariable [QGVAR(timeVar), TIMEVAR(STATEMACHINEIDVAR(_sm))];
 
 _sm

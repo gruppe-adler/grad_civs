@@ -13,13 +13,13 @@ if (_name isEqualTo "") exitWith {false}; // NEED a name here!
 
 private _wrappedCondition = {
     private _origCondition = _stateMachine getVariable [TIMEDTRANSITIONCONDITION(_thisTransition), {}];
-    private _thisStateTime = _this getVariable [TIMEVAR(STATEMACHINEIDVAR(_stateMachine)), 0];
+    private _thisStateTime = _this getVariable [STATETIMEVAR(_stateMachine), 0];
     _this call _origCondition;
 };
 
 private _wrappedHandler = {
     private _origHandler = _stateMachine getVariable [TIMEDTRANSITIONHANDLER(_thisTransition), {}];
-    private _thisStateTime = _this getVariable [TIMEVAR(STATEMACHINEIDVAR(_stateMachine)), 0];
+    private _thisStateTime = _this getVariable [STATETIMEVAR(_stateMachine), 0];
     _this call _origHandler;
 };
 

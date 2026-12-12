@@ -25,3 +25,4 @@
 #define TIMEDTRANSITIONCONDITION(var) (var + "_onTimedTransitionCondition")
 #define TIMEDTRANSITIONHANDLER(var) (var + "_onTimedTransitionHandler")
 #define TIMEVAR(var) format["grad_civs_state_time_%1", var]
+#define STATETIMEVAR(var) (var getVariable QGVAR(timeVar))
