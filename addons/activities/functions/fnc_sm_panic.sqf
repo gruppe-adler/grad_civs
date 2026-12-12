@@ -12,7 +12,7 @@ private _pan_flight = [
     _panic,
     { _this call FUNC(sm_panic_state_flight_loop) },
     { _this call FUNC(sm_panic_state_flight_enter) },
-    { _this call FUNC(sm_panic_state_flight_exit) },
+    {},
     "pan_flight"
 ] call EFUNC(cba_statemachine,addState);
 
