@@ -17,7 +17,7 @@ private _bus_housemove = [
     _business,
     { _this call FUNC(sm_business_state_housemove_loop) },
     { _this call FUNC(sm_business_state_housemove_enter) },
-    { _this call FUNC(sm_business_state_housemove_exit) },
+    {},
     "bus_housemove"
 ] call EFUNC(cba_statemachine,addState);
 
@@ -82,7 +82,7 @@ assert ([
 assert ([
     _business,
     _bus_chat, _bus_housework,
-    { _this call FUNC(sm_business_trans_chat_housework_condition) },
+    { _this call FUNC(sm_business_trans_chat_housemove_condition) },
     {},
     _bus_chat + _bus_housework
 ] call EFUNC(cba_statemachine,addTransition));
