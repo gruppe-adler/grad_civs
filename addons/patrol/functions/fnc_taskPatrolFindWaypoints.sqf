@@ -20,7 +20,7 @@ for [{private _i=0}, {_i<_count}, {_i=_i+1}] do {
     private _nextWaypoint = [
         _position,
         _radius,
-        20,
+        [20, 10] select _findRoadPos,
         _findPosOfInterest,
         _findRoadPos,
         _findWaterPos
