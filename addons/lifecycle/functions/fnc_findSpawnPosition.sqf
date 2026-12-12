@@ -54,7 +54,7 @@ private _result = {
             case "road": {
                 // for each position, get a road position close by
                 private _road = selectRandom (_refPos nearRoads _halfSectorWidth);
-                if ((_road nearEntities ["Man", 100]) isEqualTo []) then {
+                if (!isNil "_road" && {(_road nearEntities ["Man", 100]) isEqualTo []}) then {
                     _road
                 } else {
                     objNull
