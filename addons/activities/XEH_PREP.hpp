@@ -1,4 +1,3 @@
-PREP(adoptAbandonedCivs);
 PREP(doReverse);
 PREP(deleteIfDamaged);
 PREP(doCustomActivity);
