@@ -20,8 +20,8 @@
         _playerUnit addEventHandler ["GetInMan", FUNC(vehicleSeatHandler)];
         _playerUnit addEventHandler ["SeatSwitchedMan", FUNC(vehicleSeatHandler)];
         _playerUnit addEventHandler ["GetOutMan", FUNC(vehicleSeatHandler)];
-        _playerUnit addEventHandler ["Killed", { FUNC(vehicleSeatHandler) }];
-        _playerUnit addEventHandler ["Respawn", { FUNC(vehicleSeatHandler) }];
+        _playerUnit addEventHandler ["Killed", { [] call FUNC(vehicleSeatHandler) }];
+        _playerUnit addEventHandler ["Respawn", { [] call FUNC(vehicleSeatHandler) }];
         [] call FUNC(vehicleSeatHandler);
     };
 
