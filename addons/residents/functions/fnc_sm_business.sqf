@@ -17,7 +17,7 @@ private _bus_housemove = [
     _business,
     { _this call FUNC(sm_business_state_housemove_loop) },
     { _this call FUNC(sm_business_state_housemove_enter) },
-    {},
+    { _this call FUNC(sm_business_state_housemove_exit) },
     "bus_housemove"
 ] call EFUNC(cba_statemachine,addState);
 
