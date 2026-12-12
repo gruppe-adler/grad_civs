@@ -12,3 +12,5 @@
 #endif
 
 #include "\z\grad_civs\addons\main\script_macros.hpp"
+
+#define PANIC_POLL_INTERVAL 2
