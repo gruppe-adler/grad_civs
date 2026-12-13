@@ -1,5 +1,7 @@
 #include "..\script_component.hpp"
 
+#define IDC_RSCDISPLAYCURATOR_MAINMAP 50
+
 if (isNil "zen_custom_modules_fnc_register") exitWith {
     WARNING("ZEN mod does not seem to be loaded: will not define ZEN context functions");
 };
@@ -82,3 +84,22 @@ private _category = "GRAD Civilians";
     FUNC(module_addResident),
     QPATHTOF(ui\icon_module_addResident.paa)
 ] call zen_custom_modules_fnc_register;
+
+[
+    _category,
+    "Add Speed Limit",
+    FUNC(module_addSpeedLimit)
+] call zen_custom_modules_fnc_register;
+
+[
+    _category,
+    "Remove Speed Limit",
+    FUNC(module_removeSpeedLimit)
+] call zen_custom_modules_fnc_register;
+
+addMissionEventHandler ["Draw3D", {call FUNC(drawSpeedLimits3D)}];
+
+["zen_curatorDisplayLoaded", {
+    params ["_display"];
+    (_display displayCtrl IDC_RSCDISPLAYCURATOR_MAINMAP) ctrlAddEventHandler ["Draw", {_this call FUNC(drawSpeedLimitsMap)}];
+}] call CBA_fnc_addEventHandler;

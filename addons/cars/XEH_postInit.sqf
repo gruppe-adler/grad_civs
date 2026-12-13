@@ -1,5 +1,8 @@
 #include "script_component.hpp"
 
+[QGVAR(customSpeedLimitAdded), FUNC(addCustomSpeedLimit)] call CBA_fnc_addEventHandler;
+[QGVAR(customSpeedLimitRemoved), FUNC(removeCustomSpeedLimit)] call CBA_fnc_addEventHandler;
+
 ["CBA_SettingsInitialized", {
     if (!(EGVAR(main,enabled))) exitWith {};
 
