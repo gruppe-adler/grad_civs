@@ -1,45 +1,51 @@
 #include "..\script_component.hpp"
 
+#define AIM_PRECISION_MIN 0.95
+#define EDGE_FADE 0.25
+#define PROXIMITY_FULL 5
+#define PROXIMITY_NONE 25
+
 params [
     ["_pointer", objNull],
     ["_pointee", objNull]
 ];
 
-if ([_pointer, vehicle _pointee, primaryWeapon _pointer] call FUNC(getAimPrecision) < 0.95) exitWith {false};
+if ([_pointer, vehicle _pointee, primaryWeapon _pointer] call FUNC(getAimPrecision) < AIM_PRECISION_MIN) exitWith {0};
 
 /*
 
 assumptions:
 
-* direction you point in equals your unit direction
-* to be perceiving you ("pointer") pointing at him, the person pointed at ("pointee")
-  must look in roughly the opposite direction, plus a bit lateral perception
+* you ("pointer") must be aiming at the person pointed at ("pointee"), see getAimPrecision
+* to be perceiving you pointing at him, the pointee must be looking or facing roughly towards you,
+  plus a bit lateral perception, unless you are close enough to be noticed anyway
 * lateral perception of being pointed at and threatened depends on your _relative_ speed! example:
     * if you're standing still, s/o pointing at you from beside you (90° angle) is definitely causing you to raise your hands
     * if you're driving at 150km/h, you dont even notice someone at a 60° angle, because you're focused on the road
 */
 
-// angleDiff is the deviation of the actual directions from a "being opposite" stance
-private _angleDiff = abs(abs((getDir _pointee) - (getDir _pointer)) - 180);
+private _toPointer = (eyePos _pointee) vectorFromTo (eyePos _pointer);
+private _angleDiff = selectMin [
+    acos ((eyeDirection _pointee) vectorCos _toPointer),
+    acos ((vectorDir _pointee) vectorCos _toPointer)
+];
 
 // speedDiff is the _relative_ speed.
 // So if pointer and pointee are running into the same direction, it will be close to 0,
 // while moving in opposite directions will double the value
-private _speedDiff = (velocity _pointer) vectorDistance (velocity _pointee);
-
-// for simplicity's sake, assume linear relation between angular perception and speed
 // NOTE: speedDiff value is in m/s !
-private _perceptionAngleDiff = linearConversion [0, 50, _speedDiff, 90, 15, true];
+private _speedDiff = (velocity _pointer) vectorDistance (velocity _pointee);
+private _distance = _pointer distance _pointee;
 
-if (_angleDiff > _perceptionAngleDiff) exitWith {false};
+private _fieldOfView = linearConversion [0, 50, _speedDiff, 90, 15, true];
+private _facing = linearConversion [_fieldOfView * (1 - EDGE_FADE), _fieldOfView * (1 + EDGE_FADE), _angleDiff, 1, 0, true];
+private _proximity = linearConversion [PROXIMITY_FULL, PROXIMITY_NONE, _distance, 1, 0, true];
 
-// as with the angular perception, linear conversion is a bit too simple here, but better than nothing
 private _minPerceptionDistance = linearConversion [5, 50, _speedDiff, 0, 50, true]; /* = if speed diff is larger than 5m/s, the min perception distance increases from 0m to 50m at a speed of 50m/s*/
 private _maxPerceptionDistance = linearConversion [5, 50, _speedDiff, 50, 300, true];
-private _dist = _pointer distance _pointee;
+private _inRange = linearConversion [_maxPerceptionDistance * (1 - EDGE_FADE), _maxPerceptionDistance * (1 + EDGE_FADE), _distance, 1, 0, true];
+if (_minPerceptionDistance > 0) then {
+    _inRange = _inRange * linearConversion [_minPerceptionDistance * (1 - EDGE_FADE), _minPerceptionDistance * (1 + EDGE_FADE), _distance, 0, 1, true];
+};
 
-if (_dist > _maxPerceptionDistance) exitWith {false};
-
-if (_dist < _minPerceptionDistance) exitWith {false};
-
-true
+(_facing max _proximity) * _inRange
