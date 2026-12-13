@@ -17,11 +17,11 @@ if (_weaponOrWeaponVectorDir isEqualType "") then {
     _weaponVectorDir = _shooter weaponDirection _weaponOrWeaponVectorDir;
 };
 
-private _intersectionsWithTarget = [_target, "FIRE"] intersect [getPos _shooter, (getPos _shooter) vectorAdd (_weaponVectorDir vectorMultiply 300)];
-if (count _intersectionsWithTarget > 0) exitWith {1};
+private _eyePos = eyePos _shooter;
+private _hits = lineIntersectsSurfaces [_eyePos, _eyePos vectorAdd (_weaponVectorDir vectorMultiply 300), _shooter, objNull, true, 1, "FIRE", "GEOM"];
+if (_hits isNotEqualTo [] && {_target in [(_hits#0)#2, (_hits#0)#3]}) exitWith {1};
 
-private _distanceVector = (getPosASL _target) vectorDiff (getPosASL _shooter);
-private _aimingError = acos (_weaponVectorDir vectorCos _distanceVector);
+private _aimingError = acos (_weaponVectorDir vectorCos ((aimPos _target) vectorDiff _eyePos));
 
 private _aimingPrecision = (180 - _aimingError);
 

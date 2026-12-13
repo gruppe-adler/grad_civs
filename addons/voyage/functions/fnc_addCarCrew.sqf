@@ -1,6 +1,7 @@
 #include "..\script_component.hpp"
 
 #define HOME_SEARCH_RADIUS 200
+#define CURB_MARGIN 0.3
 
 params [
     ["_allPlayers", [], [[]]],
@@ -32,14 +33,41 @@ private _house = [getPos _segment, HOME_SEARCH_RADIUS, true] call EFUNC(lifecycl
 (getRoadInfo _segment) params ["", "_width", "", "", "", "", "_begPos", "_endPos"];
 
 private _dir = _begPos getDir _endPos;
-private _lateralOffset = 0 max (_width - 2); // TODO: refactor to use real vehicle's boundingBox to put veh not too far out on the curb
-private _roadSidePos = (getPos _segment) vectorAdd ((vectorNormalized ((getPos _segment) vectorCrossProduct [0, 0, -1])) vectorMultiply _lateralOffset);
+private _roadPos = getPos _segment;
 
-[
-    _roadSidePos,
+private _group = [
+    _roadPos,
     _dir,
     "voyage",
     _house,
     _spawnPositionRoad get "civClasses",
     _spawnPositionRoad get "vehicleClasses"
-] call EFUNC(cars,spawnCarAndCrew)
+] call EFUNC(cars,spawnCarAndCrew);
+
+if (isNull _group) exitWith {_group};
+
+private _vehicle = _group call EFUNC(cars,getGroupVehicle);
+(boundingBoxReal _vehicle) params ["_bboxMin", "_bboxMax"];
+private _lateralOffset = 0 max ((_width - ((_bboxMax#0) - (_bboxMin#0))) / 2 - CURB_MARGIN);
+_vehicle setPos (_roadPos getPos [_lateralOffset, _dir + 90]);
+
+private _roadCentreASL = (AGLToASL _roadPos) vectorAdd [0, 0, 1];
+private _ignored = [_vehicle] + crew _vehicle + attachedObjects _vehicle;
+private _isBlocked = [
+    [_bboxMin#0, _bboxMin#1],
+    [_bboxMin#0, _bboxMax#1],
+    [_bboxMax#0, _bboxMin#1],
+    [_bboxMax#0, _bboxMax#1]
+] findIf {
+    private _corner = _vehicle modelToWorldWorld [_x#0, _x#1, 0];
+    (lineIntersectsSurfaces [_roadCentreASL, _corner, _vehicle, objNull, true, -1, "GEOM", "NONE"]) findIf {
+        private _object = _x#2;
+        !(isNull _object) && {!(_object in _ignored)}
+    } != -1
+} != -1;
+
+if (_isBlocked) then {
+    _vehicle setPos _roadPos;
+};
+
+_group

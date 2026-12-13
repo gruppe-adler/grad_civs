@@ -56,6 +56,7 @@ if (random 1 > 0.01) then {
     _unit,
     {
         params ["_unit", "_value"];
+        removeGoggles _unit;
         _unit addGoggles _value;
     }
 ] call FUNC(applyRandomConfigArrayValue);

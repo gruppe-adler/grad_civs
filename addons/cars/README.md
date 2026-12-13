@@ -48,6 +48,23 @@ vehicles  | Array - All classnames of vehicles that civilians may drive.
 ["grad_civs_cars_vehKilled", { params ["_deathPos", "_killer", "_vehicle"]; }] call CBA_fnc_addEventHandler;
 ```
 
+#### grad_civs_cars_customSpeedLimitAdded
+
+Adds a speed limit area on the receiving machine. Raise it with `CBA_fnc_globalEventJIP`, using the id as the JIP id.
+
+```sqf
+["grad_civs_cars_customSpeedLimitAdded", [_id, _position, _radius, _speedLimit], _id] call CBA_fnc_globalEventJIP;
+```
+
+#### grad_civs_cars_customSpeedLimitRemoved
+
+Removes the speed limit area with the given id.
+
+```sqf
+[_id] call CBA_fnc_removeGlobalEventJIP;
+["grad_civs_cars_customSpeedLimitRemoved", [_id]] call CBA_fnc_globalEvent;
+```
+
 ### Global variables
 
 #### grad_civs_cars_customSpeedLimits

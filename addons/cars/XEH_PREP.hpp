@@ -1,3 +1,4 @@
+PREP(addCustomSpeedLimit);
 PREP(determineTownLocations);
 PREP(determineSpeedLimits);
 PREP(dismountCondition);
@@ -6,6 +7,7 @@ PREP(getGroupVehicle);
 PREP(initConfig);
 PREP(loadAnimals);
 PREP(pfh_speedLimit);
+PREP(removeCustomSpeedLimit);
 PREP(setGroupVehicle);
 PREP(setVehicles);
 PREP(sm_business_state_dismount_enter);
