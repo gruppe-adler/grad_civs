@@ -10,6 +10,9 @@ jobs:
       - name: Setup HEMTT
         uses: arma-actions/hemtt@v1
 
+      - name: Lint mod
+        run: hemtt check
+
       - name: Build Mod
         run: hemtt build
 

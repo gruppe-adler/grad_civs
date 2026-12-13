@@ -67,7 +67,6 @@ private _endCode = {
         private _doEnd = _civ getVariable [QGVAR(customActivity_doEnd), {}];
         private _moreParameters = _civ getVariable [QGVAR(customActivity_parameters), []];
         ([_civ] + _moreParameters) call _doEnd;
-        _this call _doEnd;
 
         _civ setVariable [QGVAR(customActivity_id), nil, true];
         _civ setVariable [QGVAR(customActivity_doEnd), nil];
@@ -79,10 +78,17 @@ private _endCode = {
     };
 };
 
+if (_endConditionOrTimeout isEqualType 0) exitWith {
+    [_endCode, [_civ, _id], _timeout] call CBA_fnc_waitAndExecute;
+};
+
 [
-    _endCondition,
+    {
+        params ["_civ", "_id", "_endCondition"];
+        (_civ getVariable [QGVAR(customActivity_id), ""]) != _id || {[_civ, _id] call _endCondition}
+    },
     _endCode,
-    [_civ, _id],
+    [_civ, _id, _endCondition],
     _timeout,
     _endCode
 ] call CBA_fnc_waitUntilAndExecute;

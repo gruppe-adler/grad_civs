@@ -15,7 +15,14 @@ if ((entities "HeadlessClient_F") isNotEqualTo [] && CBA_missionTime < 10) exitW
 
 private _hcs = (entities "HeadlessClient_F") arrayIntersect allPlayers;
 if (_hcs isNotEqualTo []) then {
-    [QGVAR(globalSpawn), [], selectRandom _hcs] call CBA_fnc_targetEvent;
+    private _civCounts = createHashMap;
+    {
+        private _owner = owner _x;
+        _civCounts set [_owner, (_civCounts getOrDefault [_owner, 0]) + 1];
+    } forEach ([] call FUNC(getGlobalCivs));
+    private _candidates = _hcs apply {[_civCounts getOrDefault [owner _x, 0], random 1, _x]};
+    _candidates sort true;
+    [QGVAR(globalSpawn), [], (_candidates select 0) select 2] call CBA_fnc_targetEvent;
 } else {
     [QGVAR(globalSpawn), []] call CBA_fnc_serverEvent;
 };

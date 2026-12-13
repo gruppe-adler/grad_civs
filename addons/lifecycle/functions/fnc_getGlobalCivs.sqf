@@ -16,14 +16,19 @@ if (isNil QGVAR(getGlobalCivs_arr)) then {
         QGVAR(civ_added),
         {
             SCRIPT("getGlobalCivs_civ_added");
-            GVAR(getGlobalCivs_arr) = GVAR(getGlobalCivs_arr) + _this;
+            GVAR(getGlobalCivs_arr) append _this;
         }
     ] call CBA_fnc_addEventHandler;
     [
         QGVAR(civ_removed),
         {
             SCRIPT("getGlobalCivs_civ_removed");
-            GVAR(getGlobalCivs_arr) = GVAR(getGlobalCivs_arr) - _this;        
+            {
+                private _index = GVAR(getGlobalCivs_arr) find _x;
+                if (_index != -1) then {
+                    GVAR(getGlobalCivs_arr) deleteAt _index;
+                };
+            } forEach _this;
         }
     ] call CBA_fnc_addEventHandler;
 };

@@ -56,6 +56,15 @@ assert ([
 
 assert ([
     _activities,
+    _act_business, _act_panic,
+    ["grad_civs_panicking"],
+    { isNull objectParent _this },
+    {},
+    _act_business + _act_panic + "_event"
+] call CBA_statemachine_fnc_addEventTransition);
+
+assert ([
+    _activities,
     _act_panic, _act_business,
     ["grad_civs_panicking_end"],
     {true},

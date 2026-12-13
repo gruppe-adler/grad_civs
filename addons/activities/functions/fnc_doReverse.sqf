@@ -64,6 +64,8 @@ if (_veh isEqualTo _civ) exitWith {
         params [
             ["_civ", objNull, [objNull]]
         ];
+        if (CBA_missionTime < (_civ getVariable [QGVAR(nextReverseEndCheck), 0])) exitWith {false};
+        _civ setVariable [QGVAR(nextReverseEndCheck), CBA_missionTime + 1];
         [ALL_HUMAN_PLAYERS, getPos _civ, 200] call EFUNC(lifecycle,isInDistanceFromOtherPlayers);
     },
     [

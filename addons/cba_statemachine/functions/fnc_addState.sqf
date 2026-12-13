@@ -12,19 +12,19 @@ private _wrappedOnStateEntered = {
     private _entering = if (isNil "_thisTarget") then {_thisState} else {_thisTarget};
     private _origOnStateEntered = _stateMachine getVariable [TIMEDONSTATEENTERED(_entering), {}];
     private _thisStateTime = CBA_missionTime;
-    _this setVariable [TIMEVAR(STATEMACHINEIDVAR(_stateMachine)), _thisStateTime];
+    _this setVariable [STATETIMEVAR(_stateMachine), _thisStateTime];
     _this call _origOnStateEntered;
 };
 
 private _wrappedOnStateLeaving = {
     private _origOnStateLeaving = _stateMachine getVariable [TIMEDONSTATELEAVING(_thisState), {}];
-    _thisStateTime = _this getVariable [TIMEVAR(STATEMACHINEIDVAR(_stateMachine)), 0];
+    _thisStateTime = _this getVariable [STATETIMEVAR(_stateMachine), 0];
     _this call _origOnStateLeaving;
 };
 
 private _wrappedOnState = {
     private _origOnState = _stateMachine getVariable [TIMEDONSTATE(_thisState), {}];
-    _thisStateTime = _this getVariable [TIMEVAR(STATEMACHINEIDVAR(_stateMachine)), 0];
+    _thisStateTime = _this getVariable [STATETIMEVAR(_stateMachine), 0];
     _this call _origOnState;
 };
 

@@ -1,4 +1,3 @@
-PREP(adoptAbandonedCivs);
 PREP(doReverse);
 PREP(deleteIfDamaged);
 PREP(doCustomActivity);
@@ -35,6 +34,7 @@ PREP(sm_business_state_rally_enter);
 PREP(sm_emotions);
 PREP(sm_panic);
 PREP(sm_panic_state_flight_enter);
+PREP(sm_panic_state_flight_exit);
 PREP(sm_panic_state_flight_loop);
 PREP(sm_panic_state_hidden_enter);
 PREP(sm_panic_state_hide_enter);

@@ -4,5 +4,5 @@ params [
     ["_civ", objNull, [objNull]]
 ];
 
-[_civ] call FUNC(arrowDelete);
-[_civ] call FUNC(arrowAdd);
+[_civ] call FUNC(showPinkArrows_arrowDelete);
+[_civ] call FUNC(showPinkArrows_arrowAdd);

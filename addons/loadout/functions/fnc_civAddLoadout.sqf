@@ -41,7 +41,8 @@ if (random 1 > 0.01) then {
     {
         [
             {
-                [QGVAR(broadcastFace), _this] call CBA_fnc_globalEventJIP;
+                private _jipId = [QGVAR(broadcastFace), _this] call CBA_fnc_globalEventJIP;
+                [_jipId, _this select 0] call CBA_fnc_removeGlobalEventJIP;
             },
             _this,
             2

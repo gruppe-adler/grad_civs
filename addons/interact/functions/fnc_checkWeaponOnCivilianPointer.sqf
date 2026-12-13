@@ -11,7 +11,11 @@ private _depoint = {
         private _counter = [GVAR(gunpointees), _x] call CBA_fnc_hashGet;
         if (_counter > 0) then {
             _counter = 0 max (_counter - 1);
-            [GVAR(gunpointees), _x, _counter] call CBA_fnc_hashSet;
+            if (_counter == 0) then {
+                [GVAR(gunpointees), _x] call CBA_fnc_hashRem;
+            } else {
+                [GVAR(gunpointees), _x, _counter] call CBA_fnc_hashSet;
+            };
             if (_counter == 1) then {
                 [QGVAR(pointed_at_dec), [_x], [_x]] call CBA_fnc_targetEvent;
                 [QGVAR(depointing), _x] call CBA_fnc_localEvent;
@@ -45,6 +49,10 @@ private _weaponRaisedOnFoot = (alive _playerUnit) &&
 
 //([GVAR(gunpointees), {_value > 0}] call CBA_fnc_hashFilter;  // not necessary due to https://github.com/CBATeam/CBA_A3/issues/1358
 private _pointees = ([GVAR(gunpointees)] call CBA_fnc_hashKeys);
+{
+    [GVAR(gunpointees), _x] call CBA_fnc_hashRem;
+} forEach (_pointees select {!alive _x});
+_pointees = _pointees select {alive _x};
 
 if (!_weaponRaisedOnFoot) exitWith {
     // I lowered my weapon. Everyone feels free to go. No one is added.

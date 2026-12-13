@@ -1,5 +1,7 @@
 #include "..\script_component.hpp"
 
+#define HOME_SEARCH_RADIUS 200
+
 params [
     ["_allPlayers", [], [[]]],
     ["_forcePosition", [], [[]]]
@@ -9,20 +11,8 @@ private _vehicleSpawnDistances = [GVAR(spawnDistancesInVehicles)] call EFUNC(com
 private _vehicleSpawnDistanceMin = selectMin _vehicleSpawnDistances;
 private _vehicleSpawnDistanceMax = selectMax _vehicleSpawnDistances;
 
-private _spawnPositionHouse = [
-    _allPlayers,
-    0,
-    _vehicleSpawnDistanceMax * 1.5,
-    "house"
-] call EFUNC(lifecycle,findSpawnPosition);
-
-private _house = if (_spawnPositionHouse isEqualTo false) then {
-    objNull
-} else {
-    _spawnPositionHouse get "house"
-};
-
 if (_forcePosition isNotEqualTo []) exitWith {
+    private _house = [_forcePosition, HOME_SEARCH_RADIUS, true] call EFUNC(lifecycle,findUnclaimedHouse);
     [_forcePosition, 0, "voyage", _house] call EFUNC(cars,spawnCarAndCrew);
 };
 
@@ -38,6 +28,7 @@ if (_spawnPositionRoad isEqualTo false) exitWith {
 };
 
 private _segment = _spawnPositionRoad get "road";
+private _house = [getPos _segment, HOME_SEARCH_RADIUS, true] call EFUNC(lifecycle,findUnclaimedHouse);
 (getRoadInfo _segment) params ["", "_width", "", "", "", "", "_begPos", "_endPos"];
 
 private _dir = _begPos getDir _endPos;

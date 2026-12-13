@@ -6,7 +6,7 @@ params [
 if (!local _civ) exitWith {};
 
 private _panicCooldown = [GVAR(panicCooldown)] call EFUNC(common,parseCsv);
-_civ setVariable[QGVAR(panicCooldown), random _panicCooldown, true];
+_civ setVariable[QGVAR(panicCooldown), random _panicCooldown];
 
 _civ addEventHandler [
     "FiredNear",

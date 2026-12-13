@@ -13,7 +13,7 @@ if (_civClasses isEqualTo []) then {
 
 private _civ = _group createUnit [selectRandom _civClasses, _pos, [], 0, "NONE"]; // TODO: ensure unit is not spawning within editor-placed rocks/houses
 
-GVAR(localCivs) = GVAR(localCivs) + [_civ];
+GVAR(localCivs) pushBack _civ;
 
 _civ setVariable ["grad_civs_primaryTask", _primaryTask, true];
 _civ setVariable ["acex_headless_blacklist", true, true];

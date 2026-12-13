@@ -1,3 +1,4 @@
+PREP(adoptAbandonedCivs);
 PREP(cleanupLocalCivs);
 PREP(config_getCivClasses);
 PREP(dismissCiv);

@@ -75,4 +75,13 @@ assert ([
     _bus_rideInBack + _bus_rally
 ] call EFUNC(cba_statemachine,addTransition));
 
+assert ([
+    _business,
+    _bus_rideInBack, _bus_rally,
+    [QEGVAR(lifecycle,leaderChanged)],
+    {true},
+    {},
+    _bus_rideInBack + _bus_rally + "_leaderChanged"
+] call CBA_statemachine_fnc_addEventTransition);
+
 _business

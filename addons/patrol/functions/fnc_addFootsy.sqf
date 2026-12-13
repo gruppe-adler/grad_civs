@@ -33,4 +33,5 @@ if (_spawnPosition isEqualTo false) exitWith {
     assert([] isNotEqualTo (_spawnPosition get "civClasses"));
 #endif
 
-[getPos (_spawnPosition get "house"), _groupSize, _spawnPosition get "house", "patrol", _spawnPosition get "civClasses"] call EFUNC(lifecycle,spawnCivilianGroup);
+private _house = _spawnPosition get "house";
+[selectRandom (_house buildingPos -1), _groupSize, _house, "patrol", _spawnPosition get "civClasses"] call EFUNC(lifecycle,spawnCivilianGroup);

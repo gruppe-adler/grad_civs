@@ -82,7 +82,7 @@ assert ([
 assert ([
     _business,
     _bus_chat, _bus_housework,
-    { _this call FUNC(sm_business_trans_chat_housework_condition) },
+    { _this call FUNC(sm_business_trans_chat_housemove_condition) },
     {},
     _bus_chat + _bus_housework
 ] call EFUNC(cba_statemachine,addTransition));

@@ -1,10 +1,12 @@
 #include "..\script_component.hpp"
 
+params ["_position", "", "_groups"];
+
 {
     private _primaryTask = _x getVariable ["grad_civs_primaryTask", ""];
     private _civ = [[0, 0, 0], _x, _primaryTask] call EFUNC(lifecycle,spawnCivilian);	
 
-    private _house = _group getVariable ["grad_civs_home", objNull];
+    private _house = _x getVariable ["grad_civs_home", objNull];
     if (!(isNull _house)) then {
         private _residents = _house getVariable ["grad_civs_residents", []];
         _residents pushBackUnique _civ;
