@@ -17,7 +17,7 @@ if (!(_this call EFUNC(activities,isSleepingTime))) then {
     private _offsetFromHouse = [random 10, random 10, (_currentPos select 2)];
     LOG_2("%1 its day so lets add one housework position outside the house",_this,_offsetFromHouse);
     private _nearPos = _offsetFromHouse vectorAdd _currentPos;
-    _positions = _positions + [_nearPos];
+    _positions pushBack _nearPos;
 };
 
 private _pos = selectRandom _positions;

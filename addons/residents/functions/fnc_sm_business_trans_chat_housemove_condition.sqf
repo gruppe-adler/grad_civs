@@ -1,4 +1,5 @@
 #include "..\script_component.hpp"
+#pragma hemtt ignore_variables ["_thisStateTime"]
 
 private _neighbor = _this getVariable ["grad_civs_neighborToMeet", objNull];
 if (isNull _neighbor) exitWith {

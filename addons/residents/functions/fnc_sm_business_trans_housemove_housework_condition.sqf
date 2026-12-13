@@ -1,4 +1,5 @@
 #include "..\script_component.hpp"
+#pragma hemtt ignore_variables ["_thisStateTime"]
 
 private _targetPos = _this getVariable [QGVAR(targetPos), getPos _this];
 private _distance = _this distance _targetPos;
